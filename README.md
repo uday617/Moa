@@ -39,10 +39,7 @@ npm run dev
 ```
 
 ## Build & Deploy
-```bash
-npm run build
-# Deploy /dist to Vercel, Netlify, or GitHub Pages
-```
+https://moa-gamma-gules.vercel.app/
 
 ## Design System
 - **Colors:** #080808 black, #c8a96e gold, #f8f5f0 off-white

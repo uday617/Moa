@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:      #080808;
+  --off-black:  #111111;
+  --dark:       #1a1a1a;
+  --border:     #252525;
+  --white:      #f8f5f0;
+  --white-dim:  rgba(248,245,240,0.65);
+  --white-faint:rgba(248,245,240,0.08);
+  --gold:       #c8a96e;
+  --gold-light: #e8c98e;
+  --gold-dim:   rgba(200,169,110,0.2);
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --sans:       'Barlow', sans-serif;
+  --cond:       'Barlow Condensed', sans-serif;
+  --ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+.sr { opacity: 0; transform: translateY(36px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+.sr.vis { opacity: 1; transform: none; }
+.sr-d1 { transition-delay: 0.1s; }
+.sr-d2 { transition-delay: 0.2s; }
+.sr-d3 { transition-delay: 0.3s; }
+.sr-d4 { transition-delay: 0.4s; }
+
+@keyframes revealUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+.reveal    { animation: revealUp 0.9s var(--ease-out) both; }
+.reveal-d1 { animation-delay: 0.2s; }
+.reveal-d2 { animation-delay: 0.45s; }
+.reveal-d3 { animation-delay: 0.7s; }
+.reveal-d4 { animation-delay: 0.95s; }
+
+@keyframes scrollBar { 0%,100%{transform:scaleY(1);opacity:1;} 50%{transform:scaleY(0.4);opacity:0.3;} }
+.scroll-bar-anim { animation: scrollBar 2s ease-in-out infinite; }
+
+input:focus, textarea:focus, select:focus { outline:none; border-color:var(--gold) !important; }
+
+
+html, body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background: black;
+}
+
+body {
+  margin: 0;
+}
